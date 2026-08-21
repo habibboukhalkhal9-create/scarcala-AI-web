@@ -36,6 +36,8 @@ interface UserProfileProps {
   mockOffline: boolean;
   onToggleMockOffline: () => void;
   onClearHistory: () => void;
+  userName: string;
+  onNameChange: (name: string) => void;
 }
 
 export const UserProfile: React.FC<UserProfileProps> = ({
@@ -46,9 +48,11 @@ export const UserProfile: React.FC<UserProfileProps> = ({
   mockOffline,
   onToggleMockOffline,
   onClearHistory,
+  userName,
+  onNameChange,
 }) => {
-  const [name, setName] = useState('Dr. Sarah Laroui');
-  const [email, setEmail] = useState('sarah.laroui@scarcala-research.org');
+  const [role] = useState('Administrator');
+  const [email, setEmail] = useState('admin@scarcala-research.org');
   const [skinType, setSkinType] = useState('Type III (Fitzpatrick Scale)');
   const [isSaved, setIsSaved] = useState(false);
 
@@ -60,7 +64,7 @@ export const UserProfile: React.FC<UserProfileProps> = ({
 
   const handleExportData = () => {
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(
-      JSON.stringify({ profile: { name, email, skinType }, analyses: analysisHistory, progress: trackingHistory }, null, 2)
+      JSON.stringify({ profile: { name: userName || 'Admin', role, email, skinType }, analyses: analysisHistory, progress: trackingHistory }, null, 2)
     );
     const downloadAnchor = document.createElement('a');
     downloadAnchor.setAttribute("href", dataStr);
@@ -100,9 +104,23 @@ export const UserProfile: React.FC<UserProfileProps> = ({
                 </label>
                 <input 
                   type="text" 
-                  value={name} 
-                  onChange={(e) => setName(e.target.value)}
+                  value={userName} 
+                  onChange={(e) => onNameChange(e.target.value)}
+                  placeholder="Admin"
                   className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-orange-500 transition-colors"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
+                  Role
+                </label>
+                <input 
+                  type="text" 
+                  value={role} 
+                  readOnly
+                  disabled
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 focus:outline-none cursor-not-allowed transition-colors"
                 />
               </div>
 

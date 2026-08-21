@@ -54,6 +54,20 @@ const App: React.FC = () => {
   // Connectivity Simulation Configuration
   const [mockOffline, setMockOffline] = useState<boolean>(false);
 
+  // Profile State (Default is 'Admin', resets on refresh)
+  const [userName, setUserName] = useState<string>('Admin');
+
+  // Helper to compute initials dynamically
+  const getInitials = (nameStr: string): string => {
+    const trimmed = nameStr.trim();
+    if (!trimmed) return 'AD';
+    const parts = trimmed.split(/\s+/);
+    if (parts.length >= 2) {
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+    return trimmed.slice(0, 2).toUpperCase();
+  };
+
   // Sync dark mode class to HTML element
   useEffect(() => {
     if (isDarkMode) {
@@ -266,10 +280,10 @@ const App: React.FC = () => {
               className="flex items-center gap-2 cursor-pointer pl-2 border-l border-slate-200 dark:border-slate-800 hover:opacity-85 transition-opacity"
             >
               <div className="w-8 h-8 rounded-full bg-orange-100 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 flex items-center justify-center font-bold text-xs">
-                SL
+                {getInitials(userName)}
               </div>
               <span className="text-xs font-semibold hidden sm:inline text-slate-700 dark:text-slate-300">
-                Dr. S. Laroui
+                {userName.trim() || 'Admin'}
               </span>
             </div>
 
@@ -314,6 +328,8 @@ const App: React.FC = () => {
                 mockOffline={mockOffline}
                 onToggleMockOffline={() => setMockOffline(!mockOffline)}
                 onClearHistory={handleClearHistory}
+                userName={userName}
+                onNameChange={setUserName}
               />
             )}
           </div>
